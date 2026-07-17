@@ -1,0 +1,55 @@
+services:
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  import-data:
+    image: mongo:7.0
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo:27017/WikipediaAnalytics
+      DATASET_ID: ${DATASET_ID:-sample}
+      EXPECTED_DOCUMENTS: ${EXPECTED_DOCUMENTS:-181}
+    volumes:
+      - ${DATASET_PATH:-./sample-data}:/dataset:ro
+      - ./docker/import-data.sh:/usr/local/bin/import-data.sh:ro
+    entrypoint: ["/bin/sh", "/usr/local/bin/import-data.sh"]
+    restart: "no"
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      import-data:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/WikipediaAnalytics
+      SESSION_SECRET: ${SESSION_SECRET:-local-docker-development-secret}
+    ports:
+      # Port 5000 is commonly occupied by macOS AirPlay Receiver.
+      - "${APP_PORT:-5001}:5000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  mongo-data:

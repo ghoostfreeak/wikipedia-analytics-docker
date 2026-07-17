@@ -1,0 +1,44 @@
+<h4> Top <%= limit %> articles with the longest history : </h4>
+<table class="table table-bordered table-success text-center">
+    <thead id="queryResultHeading1">
+        <tr>
+            <th>Article Title</th>
+            <th>Age in Days</th>
+        </tr>
+    </thead>
+    <tbody id="tableBodyToBeFilled">
+        <% for (var i=0; i<historyResults['longestArticleNames'].length; i++){ %>
+        <tr>
+            <td>
+                <%= historyResults['longestArticleNames'][i] %>
+            </td>
+            <td>
+                <%= historyResults['longestDaysInAge'][i] %>
+            </td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>
+<br />
+
+<h4> Top <%= limit %> articles with the shortest history : </h4>
+<table class="table table-bordered table-success text-center">
+    <thead id="queryResultHeading2">
+        <tr>
+            <th>Article Title</th>
+            <th>Age in Days</th>
+        </tr>
+    </thead>
+    <tbody id="tableBodyToBeFilled">
+        <% for (var i=0; i<historyResults['shortestArticleNames'].length; i++){ %>
+        <tr>
+            <td>
+                <%= historyResults['shortestArticleNames'][i] %>
+            </td>
+            <td>
+                <%= historyResults['shortestDaysInAge'][i] %>
+            </td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>

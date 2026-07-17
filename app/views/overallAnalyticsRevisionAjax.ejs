@@ -1,0 +1,46 @@
+
+<h4> Top <%= limit %> articles with the highest number of revisions : </h4>   
+<table class="table table-bordered table-success text-center">
+    <thead id="queryResultHeading1">
+        <tr>
+        <th>Article title</th>
+        <th>Number of revisions</th>
+        </tr>
+    </thead>
+    <tbody id="tableBodyToBeFilled">
+        <% for (var i=0; i<revisionResults['maxRevisionNames'].length; i++){ %>
+        <tr>
+            <td>
+                <%= revisionResults['maxRevisionNames'][i] %>
+            </td>
+            <td>
+                <%= revisionResults['maxRevisionCount'][i] %>
+            </td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>
+<br/>
+
+<h4> Top <%= limit %> articles with the lowest number of revisions : </h4>
+<table class="table table-bordered table-success text-center">
+    <thead id="queryResultHeading2">
+        <tr>
+        <th>Article title</th>
+        <th>Number of revisions</th>
+        </tr>
+    </thead>
+    <tbody id="tableBodyToBeFilled">
+        <% for (var i=0; i<revisionResults['minRevisionNames'].length; i++){ %>
+        <tr>
+            <td>
+                <%= revisionResults['minRevisionNames'][i] %>
+            </td>
+            <td>
+                <%= revisionResults['minRevisionCount'][i] %>
+            </td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>
+<br/>

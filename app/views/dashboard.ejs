@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://bootswatch.com/4/minty/bootstrap.css">
+  <script src="https://kit.fontawesome.com/4782f4be5e.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.2.1.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+    integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
+    integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js"></script>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"
+    integrity="sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU=" crossorigin="anonymous"></script>
+  <script src="/js/dashboardMain.js"></script>
+
+  <title>Wikipedia Analytics </title>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="row mt-12 justify-content-end">
+      <div class="col-2.5">
+        <br>
+        <p class="lead">Welcome <%= fname %>
+          <a href="/logout" class="btn btn-primary" id='logoutButton'>Logout</a>
+        </p>
+      </div>
+    </div>
+    <br>
+    <div class="row mt-12 justify-content-center">
+      <div class="col-6">
+        <h1 class="display-5 text-center">Wikipedia Analytics</h1>
+        <button id="overall-btn" class="btn btn-outline-success analyticsBtn">Overall Analytics</a>
+          <button id="individual-btn" class="btn btn-outline-success analyticsBtn">Individual Analytics</a>
+            <button id="author-btn" class="btn btn-outline-success analyticsBtn">Author Analytics</a>
+      </div>
+    </div>
+    <br>
+    <br>
+    <div class="jumbotron text-center" id='Dashboard'>
+      <div class="container">
+        <div id="allstat">
+
+          <!-- Empty Page Analytics -->
+          <div id="empty-page-analytics">
+            <br />
+            <h1> No Analytics Selected To Display</h1>
+            <br />
+          </div>
+          <!-- Empty Page Analytics -->
+
+          <!-- Overall Analytics -->
+          <div class="analyticsDivs" id="overall-btn-analytics">
+            <br />
+            <h1> Overall Analytics </h1><br />
+
+            <!------ Graph Button Toggles------->
+
+            <!-- Bar / Pie Chart Toggle-->
+            <div class="row mt-12 justify-content-center">
+              <div class="col-2.5">
+                <div class="btn-group" role="group" aria-label="Basic example">
+                  <button type="button" class="btn btn-primary" id="chartCollapse" data-toggle="collapse" data-target="#collapseExample"
+                    aria-expanded="false" aria-controls="collapseExample">Bar Chart</button>
+                  <button type="button" class="btn btn-primary" id="createButton_overallChart_pie">Pie Chart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bar / Pie Chart Toggle-->
+
+            <!-- Bar / Line Chart Drop Down-->
+            <div class="collapse" id="collapseExample">
+              <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                <label class="btn btn-primary active">
+                  <input type="radio" name="options" id="createButton_overallChart_bar" autocomplete="off" checked> Bar
+                  Chart
+                </label>
+                <label class="btn btn-primary">
+                  <input type="radio" name="options" id="createButton_overallChart_line" autocomplete="off"> Line Chart
+                </label>
+
+              </div>
+            </div>
+            <!-- Bar / Line Chart Drop Down-->
+
+            <!------- Graph Button Toggles------>
+
+
+            <div class="row align-middle text-center">
+              <div class="col-md-12">
+                <div id="chart-wrap-overall" name="chart-anchor-point-overall" class="chart-wrapper">
+                  <canvas id="overall-chart">
+                    Chart inside
+                  </canvas>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-12 justify-content-center">
+              <div class="col-4 form-group">
+                <input type="text" class="form-control" id="inputArticleNumberToDisplay"
+                  placeholder="Enter the number of articles to display..." type="search">
+              </div>
+              <div class="col-2.9">
+                <button class="btn btn-success" id="displayButtonForArticles" type="submit">Submit</button>
+              </div>
+            </div>
+            <p>Total article count = <span id="articleCount"><%= articleCount %></span></p>
+            <br />
+            <div id="overallAnalyticsRevisionResults"></div>
+            <div id="overallAnalyticsEditorResults"></div>
+            <div id="overallAnalyticsHistoryResults"></div>
+          </div>
+          <!-- Overall Analytics -->
+
+          <!-- Individual Article Analytics -->
+          <div class="analyticsDivs" id="individual-btn-analytics">
+            <div name="anchorPoint-individualAnalytics">
+              <br />
+              <h1> Individual Analytics </h1>
+              <br />
+              <div class="row">
+                <div class="col-md-4" id="data"></div>
+                <div class="col-md-8" id="result"></div>
+              </div>
+              <div class="row mt-3 ml-2">
+                <div class="col-md-12" id="individual-filter-form">
+                  <div class="alert alert-danger alert-dismissible fade show" id="alert_for_individualQuery"
+                    role="alert">
+                    <strong>Please select article from the list !</strong>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <form>
+                    <div class="row align-middle text-center">
+                      <div class="col">
+                        <input type="text" class="form-control-plaintext" id="inputTitle_individualChart"
+                          placeholder="Please select article from the list" name="inputTitle_individualChart" disabled>
+                      </div>
+                      <div class="col">
+                        <label for="start date">Start Date</label>
+                        <input type="date" id="startDateFilter_individualChart" min=""
+                          name="startDateFilter_individualChart">
+                      </div>
+                      <div class="col">
+                        <label for="end date">End Date</label>
+                        <input type="date" id="endDateFilter_individualChart" name="endDateFilter_individualChart"
+                          placeholder="Date">
+                      </div>
+                    </div>
+                    <div class="row align-middle text-center">
+                      <div class="col">
+                        <button class="btn btn-primary w-75" id="createButton_individualChart_bar">Bar
+                          Chart</button>
+                      </div>
+                      <div class="col">
+                        <button class="btn btn-primary w-75" id="createButton_individualChart_pie">Pie
+                          Chart</button>
+                      </div>
+                    </div>
+
+                  </form>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div id="chart-wrap" name="chart-anchor-point" class="chart-wrapper">
+                    <canvas id="individual-chart">
+                      Chart inside
+                    </canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Individual Article Analytics -->
+
+          <!-- Author Analytics -->
+          <div class="analyticsDivs" id="author-btn-analytics">
+            <br>
+            <h1> Author Analytics </h1>
+            <br>
+            <br>
+            <div class="row mt-12 justify-content-center">
+              <div class="col-2.9 form-group">
+                <input type="text" class="form-control" id="searchBarAuthorName" placeholder="Enter Author Name..."
+                  name="authorName" data-toggle="tooltip" data-placement="bottom"
+                  title="Enter at least 3 letters for auto-suggestions">
+              </div>
+              <div class="col-2.9">
+                <button class="btn btn-success" id="authorSearchSubmitBtn">Search</button>
+              </div>
+            </div>
+            <br>
+            <br>
+            <br>
+            <div class="row mt-12 justify-content-center">
+              <div class="col-2.5" id="contentArea">
+
+              </div>
+            </div>
+          </div>
+          <!-- Author Analytics -->
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer font-small blue">
+
+      <!-- Copyright -->
+      <div class="footer-copyright text-center py-3">© 2020 Copyright: WikiPedia Analytics</div>
+      <!-- Copyright -->
+
+    </footer>
+    <!-- Footer -->
+
+  </div>
+</body>
+
+</html>

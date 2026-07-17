@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://bootswatch.com/4/minty/bootstrap.css">
+  <script src="https://kit.fontawesome.com/4782f4be5e.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.2.1.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+    integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
+    integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+    crossorigin="anonymous"></script>
+  <script src="/js/homePageMain.js"></script>
+  <title>Wikipedia Analytics </title>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="row mt-12 justify-content-end bg-white">
+      <div class="col-2.5">
+        <br>
+        <p class="lead">No Account? <a href="javascript:;" class="userAccountModalLinks" id="registerUser">Register</a>
+          <button type="button" class="btn btn-primary userAccountModalLinks" id="signIn" data-target="#signInModal">
+            Sign In
+          </button>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="jumbotron">
+    <h1 class="display-5 text-center">WikiPedia Analytics</h1>
+    <h5 class="display-5 text-center"> A Data Analytics Web Application</h5>
+    <br>
+    <br>
+    <br>
+    <div class="row mt-12">
+
+      <!-- Overall Analytics Column-->
+      <div class="col-4">
+        <div class="card mb-3">
+          <h4 class="card-header"><strong>Overall Analytics</strong></h3>
+            <div class="card-body">
+              <h5 class="card-title"><strong>Sample Graph</strong></h5>
+              <h6 class="card-subtitle text-muted">Displaying Overall Analytics</h6>
+            </div>
+            <img style="height: 300px; width: 390px; display: block;" src="/Images/Graph1.png" alt="Bar Chart">
+            <div class="card-body">
+              <p class="card-text">Below are some of the statistics you will be able to generate with the Overall
+                Analytics Functionality:</p>
+            </div>
+            <ul class="list list-group-flush">
+              <li>The top two articles with the highest number of revisions and their number of revisions</li>
+              <li>The top two articles with the lowest number of revisions and their number of revisions</li>
+              <li>The top two articles edited by the largest group of registered users (non bots) and their group size
+              </li>
+            </ul>
+            <div class="card-footer text-muted">
+              Last updated: 16th May 2020
+            </div>
+        </div>
+      </div>
+      <!-- Overall Analytics Column-->
+
+
+      <!-- Individual Article Analytics Column-->
+      <div class="col-4">
+        <div class="card mb-3">
+          <h4 class="card-header"><strong>Individual Article Analytics</strong></h3>
+            <div class="card-body">
+              <h5 class="card-title"><strong>Sample Graph</strong></h5>
+              <h6 class="card-subtitle text-muted">Displaying Individual Article Analytics</h6>
+            </div>
+            <img style="height: 300px; width: 390px; display: block; text-align: center;" src="/Images/Graph2.png" alt="Pie Chart">
+            <div class="card-body">
+              <p class="card-text">For an individual article the following statistics can be generated with the
+                Individual Article Analytics Functionality:</p>
+            </div>
+            <ul class="list list-group-flush">
+              <li>The total number of revisions </li>
+              <li>The top 5 regular users ranked by total revision numbers on an article, and their respective revision
+                numbers</li>
+              <li>The top 3 news about the selected individual article obtained using Reddit API</li>
+            </ul>
+            <br>
+            <div class="card-footer text-muted">
+              Last updated: 16th May 2020
+            </div>
+        </div>
+      </div>
+      <!-- Individual Article Analytics Column-->
+
+      <!-- Author Analytics Column-->
+      <div class="col-4">
+        <div class="card mb-3">
+          <h4 class="card-header"><strong>Author Analytics</strong></h3>
+            <div class="card-body">
+              <h5 class="card-title"><strong>Sample Graph</strong></h5>
+              <h6 class="card-subtitle text-muted">Displaying Author Analytics</h6>
+            </div>
+            <img style="height: 300px; width: 390px; display: block;" src="/Images/Graph3.png" alt="Bar Chart">
+            <div class="card-body">
+              <p class="card-text">With the Author Analytics Functionality you will be able to display all articles that
+                are changed or had revisions made by a specific author. The output will display information such as:</p>
+            </div>
+            <ul class="list list-group-flush">
+              <li>The Article Name</li>
+              <li>The Number of Revisions made by the Author</li>
+              <li>Timestamps of all Revisions made to an article by that Author</li>
+            </ul>
+            <br>
+            <br>
+            <div class="card-footer text-muted">
+              Last updated: 16th May 2020
+            </div>
+        </div>
+      </div>
+      <!-- Author Analytics Column-->
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer font-small blue">
+
+    <!-- Copyright -->
+    <div class="footer-copyright text-center py-3">© 2020 Copyright: WikiPedia Analytics</div>
+    <!-- Copyright -->
+
+  </footer>
+  <!-- Footer -->
+</body>
+
+</html>
+
+<!-- Sign In Modal -->
+<div class="modal fade userAccountModals" id="signInModal" tabindex="-1" role="dialog"
+  aria-labelledby="signInModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <div class="row mt-12 bg-light">
+            <div class="col-md-12 p-3 m-auto ">
+              <div class="card card-body ">
+                <h1 class="text-center mb-3"><i class="fas fa-sign-in-alt"></i> Login</h1>
+                <%- include('./partials/messages'); -%>
+                <form action="/" method="POST">
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter Email" />
+                  </div>
+                  <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                      placeholder="Enter Password" />
+                  </div>
+                  <div class="row p-3 justify-content-between">
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    <p class="lead mt-4">
+                      <a href="javascript:;" class="userAccountModalLinks" id="resetPassword"><strong>Reset
+                          Password</strong></a>
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Sign In Modal -->
+
+<!-- Register User Modal -->
+<div class="modal fade userAccountModals" id="registerUserModal" tabindex="-1" role="dialog"
+  aria-labelledby="registerUserModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <div class="row mt-12 bg-light">
+            <div class="col-md-12 p-3 m-auto">
+              <div class="card card-body">
+                <h1 class="text-center mb-3">
+                  <i class="fas fa-user-plus"></i> Register
+                </h1>
+                <%- include('./partials/messages'); -%>
+                <form action="/register" method="POST">
+                  <div class="form-group">
+                    <label for="name">First Name</label>
+                    <input type="fname" id="fname" name="fname" class="form-control" placeholder="Enter First Name"
+                      value="<%= typeof fname != 'undefined' ? fname : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="name">Last Name</label>
+                    <input type="lname" id="lname" name="lname" class="form-control" placeholder="Enter Last Name"
+                      value="<%= typeof lname != 'undefined' ? lname : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter Email"
+                      value="<%= typeof email != 'undefined' ? email : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="secret">Reset pin</label>
+                    <input type="number" id="secret" name="secret" class="form-control"
+                      placeholder="Enter 4-Digit Reset Pin" value="<%= typeof secret != 'undefined' ? secret : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                      placeholder="Create Password" value="<%= typeof password != 'undefined' ? password : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="confirmed_password">Confirm Password</label>
+                    <input type="password" id="confirmed_password" name="confirmed_password" class="form-control"
+                      placeholder="Confirm Password"
+                      value="<%= typeof confirmed_password != 'undefined' ? confirmed_password : '' %>" />
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Register
+                  </button>
+                </form>
+                <p class="lead mt-4">Already Have An Account?<br>
+                  <a href="" class="userAccountModalLinks" id="signIn">Login Here</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Register User Modal -->
+
+<!-- Reset Password Modal -->
+<div class="modal fade userAccountModals" id="resetPasswordModal" tabindex="-1" role="dialog"
+  aria-labelledby="resetPasswordModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <div class="row mt-12 bg-light">
+            <div class="col-md-12 p-3 m-left">
+              <div class="card card-body">
+                <h1 class="text-center mb-3">
+                  <i class="fas fa-exchange-alt"></i> Reset Password
+                </h1>
+                <%- include('./partials/messages'); -%>
+                <form action="/reset" method="POST">
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Email"
+                      value="<%= typeof email != 'undefined' ? email : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="secret">Reset pin
+                    </label>
+                    <input type="number" id="secret" name="secret" class="form-control"
+                      placeholder="Please Enter Reset Pin" value="<%= typeof secret != 'undefined' ? secret : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="password">New password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="New password"
+                      value="<%= typeof password != 'undefined' ? password : '' %>" />
+                  </div>
+                  <div class="form-group">
+                    <label for="confirmed_password">Confirm new password</label>
+                    <input type="password" id="confirmed_password" name="confirmed_password" class="form-control"
+                      placeholder="Confirm New Password"
+                      value="<%= typeof confirmed_password != 'undefined' ? confirmed_password : '' %>" />
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">
+                    Reset
+                  </button>
+                  <p class="lead mt-4">Back to
+                    <a href="" class="userAccountModalLinks" id="signIn">Login</a>
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Reset Password Modal -->

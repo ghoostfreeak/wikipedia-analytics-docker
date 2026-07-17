@@ -1,0 +1,23 @@
+<h4>The Author '<%= authorName%>' has revised the following Articles:</h4>
+<table class="table table-bordered table-success text-center">
+    <thead id="">
+        <tr>
+            <th>Title</th>
+            <th>Number of Revisions</th>
+        </tr>
+    </thead>
+    <tbody id="">
+        <% for (var i=0; i<authorAnalyticsResults.length; i++){ %>
+        <tr>
+            <td>
+                <a href="javascript:;" class="authorAnalyticsArticleLinks text-light"
+                    id="<%= authorAnalyticsResults[i]._id%>"
+                    name="<%=authorName%>"><%= authorAnalyticsResults[i]._id %></a>
+            </td>
+            <td>
+                <%= authorAnalyticsResults[i].numOfEdits %>
+            </td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>

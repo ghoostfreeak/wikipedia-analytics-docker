@@ -1,0 +1,21 @@
+<h4> Timestamps of all revisions made to the selected article<br> by the Author '<%= authorName%>':</h4>
+<table class="table table-bordered table-success text-center">
+    <thead id="">
+        <tr>
+            <th>Entry</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody id="">
+        <% for (var i=0; i<timestampObject.length; i++){ %>
+        <tr>
+            <td>
+                <%=i+1%>
+            </td>
+            <td>
+                <%= timestampObject[i].timestamp %>
+            </td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>

@@ -1,0 +1,32 @@
+{
+  "name": "login_page",
+  "version": "1.0.0",
+  "description": "Wikipedia revision analytics dashboard",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "check": "node --check app.js && find app -name '*.js' -print0 | xargs -0 -n1 node --check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-flash": "^0.1.1",
+    "ejs": "^3.1.10",
+    "escape-string-regexp": "^4.0.0",
+    "express": "^4.22.2",
+    "express-session": "^1.19.0",
+    "mongoose": "^6.13.10",
+    "node-fetch": "^2.7.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
